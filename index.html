@@ -477,9 +477,9 @@ Gökçe Naz &amp; Waqar</p>
   document.querySelectorAll('[data-rsvp]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault()})});
 
   /* Ankara guide: put the PDF link here when it is ready */
-  var GUIDE_URL='';
+  var GUIDE_URL='https://claude.ai/artifact/MnQCyYQehLRgbrPtixgSeJ';
   var g=document.getElementById('guide');
-  if(GUIDE_URL){g.href=GUIDE_URL;g.removeAttribute('aria-disabled')}
+  if(GUIDE_URL){g.href=GUIDE_URL;g.target='_blank';g.rel='noopener';g.removeAttribute('aria-disabled')}
   else g.addEventListener('click',function(e){e.preventDefault()});
 
   /* countdown to 26 Dec 2026, 19:00 in Ankara (UTC+3) */

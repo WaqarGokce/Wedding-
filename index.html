@@ -311,16 +311,35 @@ img{display:block;max-width:none}
 @media (max-width:360px){.names{font-size:48px}.count{gap:8px}}
 .cinfo .ht.ht-child{font-weight:600;color:#3d4a1f}
 .cinfo .ht.ht-of{font-style:italic;color:#7a5a24}
-/* tap-to-open cover (starts the music) and the music button */
-.cover{position:fixed;inset:0;z-index:100;display:none;padding:14px;border:0;margin:0;width:100%;font:inherit;cursor:pointer;background:var(--wine-d) var(--gold-img) center/cover;-webkit-tap-highlight-color:transparent;transition:opacity .9s ease,visibility .9s}
+/* envelope cover: tap to open (also starts the music) */
+.cover{position:fixed;inset:0;z-index:100;display:none;padding:0;border:0;margin:0;width:100%;font:inherit;color:var(--ink);cursor:pointer;background:var(--wine-d);-webkit-tap-highlight-color:transparent;transition:background-color .7s ease .75s}
 .js .cover{display:block}
-.cover .in{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;background:var(--wine);color:var(--cream)}
-.cover .in::before,.cover .in::after{content:"";position:absolute;border:1px solid var(--gold);pointer-events:none}
-.cover .in::before{inset:9px}.cover .in::after{inset:14px}
-.cover .names{margin:10px 0 6px}
-.cover .date{font-size:11.5px;line-height:2;letter-spacing:.26em;padding-left:.26em}
-.cover .tap{margin-top:26px;font-weight:600;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);animation:pulse 2.4s ease-in-out infinite}
-.cover.gone{opacity:0;visibility:hidden;pointer-events:none}
+.cve{position:relative;display:block;height:100%;max-width:480px;margin:0 auto;overflow:hidden;perspective:1500px}
+.cvb{position:absolute;inset:0;display:block;background:
+  linear-gradient(to top right,transparent calc(50% - 1px),rgba(120,88,44,.28) 50%,rgba(255,255,255,.5) calc(50% + 1px),transparent calc(50% + 2px)) left bottom/50% 48% no-repeat,
+  linear-gradient(to top left,transparent calc(50% - 1px),rgba(120,88,44,.28) 50%,rgba(255,255,255,.5) calc(50% + 1px),transparent calc(50% + 2px)) right bottom/50% 48% no-repeat,
+  radial-gradient(ellipse at 50% 75%,#f7efdf 0,#efe3cc 60%,#e3d3b6 100%);
+  transition:transform 1s cubic-bezier(.6,0,.4,1) .75s}
+.cvb::after{content:"";position:absolute;inset:10px;border:1px solid rgba(176,138,60,.55);pointer-events:none}
+.cvfw{position:absolute;left:0;right:0;top:0;height:52%;display:block;z-index:2;transform-origin:50% 0;filter:drop-shadow(0 6px 7px rgba(70,45,15,.35));transition:transform .9s cubic-bezier(.5,0,.3,1) .15s}
+.cvf{position:absolute;inset:0;display:block;clip-path:polygon(0 0,100% 0,50% 100%);background:linear-gradient(180deg,#f8f1e2 0,#efe3cc 55%,#e2d1b2 100%)}
+.cvf::after{content:"";position:absolute;inset:0;background:var(--gold-img) center/cover;clip-path:polygon(0 0,2.2% 0,50% 96.5%,97.8% 0,100% 0,50% 100%);opacity:.9}
+.cvs{position:absolute;z-index:3;left:50%;top:52%;width:96px;height:96px;margin:-48px 0 0 -48px;display:flex;align-items:center;justify-content:center;border-radius:47% 53% 51% 49%/52% 48% 52% 48%;
+  background:radial-gradient(circle at 34% 28%,#b23a46 0,#7a1722 55%,#4d0c15 100%);box-shadow:0 5px 10px rgba(50,15,10,.5),inset 0 0 0 5px rgba(60,8,16,.35),inset 0 0 0 6px rgba(255,200,180,.18);
+  font-family:var(--script);font-size:34px;line-height:1;color:#f0d9a8;text-shadow:0 1px 1px rgba(40,5,10,.8);transition:opacity .35s ease,transform .35s ease}
+.cvt{position:absolute;z-index:1;left:0;right:0;top:calc(52% + 70px);display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:0 24px;transition:opacity .4s ease}
+.cvt .names{color:var(--ink);text-shadow:none;font-size:44px;margin:0;flex-direction:row;gap:.22em;white-space:nowrap}
+.cvt .names .amp{font-size:30px;color:#a8822f;margin:0}
+.cvt .date{color:#7a5a24;font-size:11.5px;letter-spacing:.26em;padding-left:.26em}
+.cvt .tap{margin-top:18px;font-weight:600;font-size:11px;letter-spacing:.3em;padding-left:.3em;text-transform:uppercase;color:var(--ink);animation:pulse 2.4s ease-in-out infinite}
+.cvh{position:absolute;z-index:3;left:0;right:0;top:9%;text-align:center;font-weight:600;font-size:11px;letter-spacing:.34em;padding-left:.34em;text-transform:uppercase;color:#7a5a24;transition:opacity .4s ease}
+.cover.open{background-color:transparent;pointer-events:none}
+.cover.open .cvs{opacity:0;transform:scale(.6)}
+.cover.open .cvt,.cover.open .cvh{opacity:0}
+.cover.open .cvfw{transform:rotateX(-178deg)}
+.cover.open .cvb{transform:translateY(105%)}
+@media (max-width:360px){.cvt .names{font-size:36px}}
+@media (prefers-reduced-motion:reduce){.cover,.cvfw,.cvb,.cvs{transition-duration:.01s;transition-delay:0s}.cvt .tap{animation:none}}
 .music{position:fixed;z-index:90;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:1px solid var(--gold);background:rgba(38,10,16,.72);color:var(--gold);display:none;align-items:center;justify-content:center;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .music.show{display:flex}
 .music svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -332,11 +351,16 @@ img{display:block;max-width:none}
 <script>document.documentElement.classList.add('js')</script>
 
 <button class="cover" id="cover" type="button" aria-label="Open the invitation">
-  <span class="in">
-    <span class="cap">Wedding Invitation</span>
-    <span class="names">Gökçe Naz<span class="amp">&amp;</span>Waqar</span>
-    <span class="date">24 – 26 December 2026<br>Ankara</span>
-    <span class="tap">Tap to open</span>
+  <span class="cve">
+    <span class="cvb"></span>
+    <span class="cvt">
+      <span class="names">Gökçe Naz<span class="amp">&amp;</span>Waqar</span>
+      <span class="date">24 – 26 December 2026 · Ankara</span>
+      <span class="tap">Tap to open</span>
+    </span>
+    <span class="cvfw"><span class="cvf"></span></span>
+    <span class="cvh">Wedding Invitation</span>
+    <span class="cvs" aria-hidden="true">G&amp;W</span>
   </span>
 </button>
 <button class="music" id="music" type="button" aria-label="Music on or off" aria-pressed="true">
@@ -504,8 +528,10 @@ Gökçe Naz &amp; Waqar</p>
   song.addEventListener('play',sync);song.addEventListener('pause',sync);
   root.classList.add('locked');window.scrollTo(0,0);
   cover.addEventListener('click',function(){
-    play();cover.classList.add('gone');root.classList.remove('locked');mb.classList.add('show');sync();
-    setTimeout(function(){cover.remove()},1000);
+    if(cover.classList.contains('open'))return;
+    play();cover.classList.add('open');mb.classList.add('show');sync();
+    setTimeout(function(){root.classList.remove('locked')},1200);
+    setTimeout(function(){cover.remove()},2000);
   });
   mb.addEventListener('click',function(){if(song.paused)play();else{want=false;song.pause()}});
   document.addEventListener('visibilitychange',function(){if(document.hidden)song.pause();else if(want)play()});
